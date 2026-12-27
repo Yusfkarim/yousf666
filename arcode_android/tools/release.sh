@@ -65,8 +65,7 @@ Arcode for Android $version_name — the gate-free Arcode workspace as a single 
 **Download:** [$vercel_url]($vercel_url)
 
 Mirrors if that host is blocked: [GitHub raw]($raw_url) ·
-[jsDelivr]($jsdelivr_url) · [Statically]($statically_url) ·
-[GitHub Pages]($page_url)
+[jsDelivr]($jsdelivr_url) · [Statically]($statically_url)
 
 Install: open the link on the phone, download \`$name\`, allow installing unknown
 apps for your browser or file manager, then open the file.
@@ -91,8 +90,7 @@ fi
 
 echo
 echo "downloaded from : $vercel_url"
-echo "mirrors         : $page_url"
-echo "                  $raw_url"
+echo "mirrors         : $raw_url"
 echo "                  $jsdelivr_url"
 echo "                  $statically_url"
 echo "sha256          : $sha256"
