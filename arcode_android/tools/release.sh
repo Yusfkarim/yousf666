@@ -36,6 +36,7 @@ owner="$(echo "${repo%%/*}" | tr '[:upper:]' '[:lower:]')"
 short="${repo##*/}"
 
 page_url="https://$owner.github.io/$short/$name"
+vercel_url="https://arcode-apk.vercel.app/$name"
 raw_url="https://github.com/$repo/raw/main/docs/$name"
 jsdelivr_url="https://cdn.jsdelivr.net/gh/$repo@main/docs/$name"
 statically_url="https://cdn.statically.io/gh/$repo/main/docs/$name"
@@ -61,10 +62,11 @@ Arcode for Android $version_name — the gate-free Arcode workspace as a single 
 - Engine mode: connect to \`opencode serve\` on your computer on the same network.
 - Sessions, keys and settings stay on the device; six themes; Sorani Kurdish RTL UI.
 
-**Download:** [$page_url]($page_url)
+**Download:** [$vercel_url]($vercel_url)
 
 Mirrors if that host is blocked: [GitHub raw]($raw_url) ·
-[jsDelivr]($jsdelivr_url) · [Statically]($statically_url)
+[jsDelivr]($jsdelivr_url) · [Statically]($statically_url) ·
+[GitHub Pages]($page_url)
 
 Install: open the link on the phone, download \`$name\`, allow installing unknown
 apps for your browser or file manager, then open the file.
@@ -88,8 +90,9 @@ else
 fi
 
 echo
-echo "downloaded from : $page_url"
-echo "mirrors         : $raw_url"
+echo "downloaded from : $vercel_url"
+echo "mirrors         : $page_url"
+echo "                  $raw_url"
 echo "                  $jsdelivr_url"
 echo "                  $statically_url"
 echo "sha256          : $sha256"
