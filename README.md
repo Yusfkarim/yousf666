@@ -86,7 +86,7 @@ aapt2 → javac → d8 → zipalign → apksigner and writes
 `arcode_android/build/arcode-mobile-<version>.apk`. See
 `arcode_android/README.md` for the build, the tests and the design.
 
-Download the APK:
-<https://github.com/Yusfkarim/yousf666/raw/main/arcode_android/release/arcode-mobile-1.0.5.apk>
-(Android 7.0+, ~200 KB; release notes at
-<https://github.com/Yusfkarim/yousf666/releases/tag/arcode-v1.0.5>).
+Download the APK: <https://yusfkarim.github.io/yousf666/> — or the file directly at
+<https://yusfkarim.github.io/yousf666/arcode-mobile-1.0.5.apk> (Android 7.0+, ~200 KB).
+Mirrors: [GitHub raw](https://github.com/Yusfkarim/yousf666/raw/main/docs/arcode-mobile-1.0.5.apk) · [jsDelivr](https://cdn.jsdelivr.net/gh/Yusfkarim/yousf666@main/docs/arcode-mobile-1.0.5.apk). Release notes:
+<https://github.com/Yusfkarim/yousf666/releases/tag/arcode-v1.0.5>.
