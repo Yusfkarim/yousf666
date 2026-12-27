@@ -1,0 +1,14 @@
+{
+  "name": "arcode-mobile",
+  "version": "1.0.4",
+  "private": true,
+  "description": "Arcode for Android — build tooling and tests for the WebView UI",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "bash tools/build.sh",
+    "bootstrap": "bash tools/bootstrap.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
