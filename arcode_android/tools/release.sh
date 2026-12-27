@@ -2,7 +2,7 @@
 # Builds the APK and publishes it on a GitHub release.
 #
 #   bash tools/release.sh            # builds, then uses the version in ./version
-#   TAG=arcode-v1.0.4 bash tools/release.sh
+#   TAG=arcode-v1.0.5 bash tools/release.sh
 #
 # Requires the gh CLI (authenticated) and, unless ARCODE_TOOLCHAIN points at a
 # ready toolchain, a previous run of tools/bootstrap.sh.

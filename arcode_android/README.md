@@ -4,11 +4,11 @@ A native Android build of [Arcode](https://github.com/e2sy/arcode-opensource) �
 gate-free AI coding workspace — packaged as a single installable APK.
 
 - **Package:** `ai.arcode.mobile`
-- **Version:** `1.0.4` (versionCode `5`)
+- **Version:** `1.0.5` (versionCode `6`)
 - **Requires:** Android 7.0 (API 24) or newer
-- **APK:** `build/arcode-mobile-1.0.4.apk` (~194 KB, signed)
-- **Download:** <https://github.com/Yusfkarim/yousf666/raw/main/arcode_android/release/arcode-mobile-1.0.4.apk>
-- **Release notes:** <https://github.com/Yusfkarim/yousf666/releases/tag/arcode-v1.0.4>
+- **APK:** `build/arcode-mobile-1.0.5.apk` (~194 KB, signed)
+- **Download:** <https://github.com/Yusfkarim/yousf666/raw/main/arcode_android/release/arcode-mobile-1.0.5.apk>
+- **Release notes:** <https://github.com/Yusfkarim/yousf666/releases/tag/arcode-v1.0.5>
 
 ## What it does
 
@@ -43,7 +43,7 @@ language and the system prompt are stored as one JSON document in
 ```
 arcode_android/
 ├── AndroidManifest.xml            package, permissions, single activity
-├── version                        1.0.4+5  (build.sh splits name/code)
+├── version                        1.0.5+6  (build.sh splits name/code)
 ├── src/ai/arcode/mobile/
 │   ├── MainActivity.java          WebView host, back handling, lifecycle
 │   ├── Bridge.java                the only native surface the UI may call
@@ -109,7 +109,7 @@ npm test
 
 1. Open the download link on the phone (or transfer the APK over USB).
 2. Allow "install unknown apps" for the browser or file manager that opens it.
-3. Open `arcode-mobile-1.0.4.apk` and install. Android 7.0 or newer.
+3. Open `arcode-mobile-1.0.5.apk` and install. Android 7.0 or newer.
 
 The APK is signed with `keystore/arcode.jks`; every future release is signed with
 the same key, so updates install over the previous version. If you rebuild with a
