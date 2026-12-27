@@ -1,106 +1,61 @@
-name: Arcode Android release
+name: Arcode for Android
 
+# Builds the APK for every change under arcode_android/ and attaches it to a
+# GitHub release when the version in arcode_android/version is new.
 on:
   push:
-    branches:
-      - main
-      - "arena/**"
+    branches: [main]
     paths:
-      - "arcode_mobile/**"
-      - ".github/workflows/arcode-android.yml"
-      - ".github/scripts/prepare_arcode_android.py"
+      - 'arcode_android/**'
+      - '.github/workflows/arcode-android.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency:
-  group: arcode-release-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  build-apk:
-    name: Build Arcode APK
+  build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: arcode_android
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          persist-credentials: false
+      - uses: actions/checkout@v4
 
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: '17'
 
-      - name: Set up Flutter stable
-        uses: subosito/flutter-action@v2
+      - uses: actions/setup-node@v4
         with:
-          channel: stable
-          cache: true
+          node-version: '20'
 
-      # Only the portable Dart source is committed; the Android wrapper is
-      # generated with the runner's current Flutter template every build.
-      - name: Generate Android platform files
-        working-directory: arcode_mobile
-        run: flutter create --platforms=android --org com.arcode --project-name arcode_mobile .
+      - name: Set up the Android toolchain
+        run: |
+          # build-tools 34 and platform 34 are enough; no Gradle is involved.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          # build.sh expects <toolchain>/jdk and <toolchain>/sdk.
+          mkdir -p "$RUNNER_TEMP/toolchain"
+          ln -sfn "$JAVA_HOME" "$RUNNER_TEMP/toolchain/jdk"
+          ln -sfn "$ANDROID_HOME" "$RUNNER_TEMP/toolchain/sdk"
+          echo "ARCODE_TOOLCHAIN=$RUNNER_TEMP/toolchain" >> "$GITHUB_ENV"
 
-      - name: Apply Arcode manifest, icons and SDK settings
-        run: >-
-          python3 .github/scripts/prepare_arcode_android.py
-          --android-dir arcode_mobile/android
-          --icons arcode_mobile/android_icons
-          --project-dir arcode_mobile
+      - name: Test
+        run: |
+          npm install --no-audit --no-fund
+          npm test
 
-      - name: Install dependencies
-        working-directory: arcode_mobile
-        run: flutter pub get
+      - name: Build the APK
+        run: bash tools/build.sh
 
-      - name: Analyze Dart source
-        working-directory: arcode_mobile
-        run: flutter analyze --no-fatal-infos
-
-      - name: Run tests
-        working-directory: arcode_mobile
-        run: flutter test
-
-      - name: Build release APK
-        working-directory: arcode_mobile
-        run: flutter build apk --release
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: arcode-mobile-apk
-          path: arcode_mobile/build/app/outputs/flutter-apk/app-release.apk
-          if-no-files-found: error
-          retention-days: 14
+          path: arcode_android/build/arcode-mobile-*.apk
 
-      - name: Publish to GitHub Release
-        shell: bash
+      - name: Publish a release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          version="$(grep -m1 '^version:' arcode_mobile/pubspec.yaml | awk '{print $2}' | cut -d+ -f1)"
-          if [[ -z "$version" ]]; then
-            echo "could not read the version from pubspec.yaml" >&2
-            exit 1
-          fi
-          tag="arcode-v${version}"
-          asset="arcode-mobile-${version}.apk"
-          mkdir -p arcode_mobile/release
-          cp arcode_mobile/build/app/outputs/flutter-apk/app-release.apk "arcode_mobile/release/${asset}"
-          if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" "arcode_mobile/release/${asset}" --clobber
-          else
-            gh release create "$tag" "arcode_mobile/release/${asset}" \
-              --title "Arcode Mobile ${version} — Android APK" \
-              --notes "Arcode for Android ${version}, built from commit ${{ github.sha }}.
-
-          Install the APK on any Android 7.0+ device. Open the app, pick a provider and paste your own API key — or connect it to an Arcode / OpenCode engine running on your computer." \
-              --target "${{ github.sha }}"
-          fi
-          echo "Release asset: https://github.com/${{ github.repository }}/releases/download/${tag}/${asset}"
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/release.sh

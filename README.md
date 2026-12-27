@@ -71,15 +71,19 @@ Every commit triggers a local release hook that rebuilds the APK and publishes a
 - RLS and least-privilege grants are applied to every table.
 - Never commit credentials. The local JWT secret and API token live outside this repository with `0600` permissions.
 
-## Arcode for Android (`arcode_mobile/`)
+## Arcode for Android (`arcode_android/`)
 
-`arcode_mobile/` is a Flutter Android client for the gate-free
-[Arcode](https://github.com/e2sy/arcode-opensource) workspace. It streams model
-replies straight from your own API key (OpenAI-compatible, Anthropic, Gemini) or
-connects to an Arcode / OpenCode engine (`opencode serve`) on your computer, with
-Arcode's palette, six themes and a Sorani Kurdish RTL interface. Sessions and
-keys stay on the device.
+`arcode_android/` is a native Android app (one Java activity + WebView UI) that
+re-implements the gate-free [Arcode](https://github.com/e2sy/arcode-opensource)
+workspace for phones and tablets: streaming chat with your own API key
+(OpenAI-compatible, OpenRouter, DeepSeek, Groq, Anthropic, Gemini) or against an
+Arcode / OpenCode engine running `opencode serve` on your computer, plus
+sessions, markdown and code blocks, six themes and a Sorani Kurdish RTL
+interface. State and keys stay in app-private storage on the device.
 
-`.github/workflows/arcode-android.yml` builds the APK on every push that touches
-that folder and publishes it as `arcode-mobile-<version>.apk` on the
-`arcode-v<version>` release. See `arcode_mobile/README.md` for details.
+It builds without Gradle: `bash arcode_android/tools/build.sh` runs
+aapt2 → javac → d8 → zipalign → apksigner and writes
+`arcode_android/build/arcode-mobile-<version>.apk`. See
+`arcode_android/README.md` for the build, the tests and the design.
+
+Download the APK: <https://github.com/Yusfkarim/yousf666/releases/latest>
