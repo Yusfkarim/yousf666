@@ -7,7 +7,9 @@ gate-free AI coding workspace — packaged as a single installable APK.
 - **Version:** `1.0.5` (versionCode `6`)
 - **Requires:** Android 7.0 (API 24) or newer
 - **APK:** `build/arcode-mobile-1.0.5.apk` (~194 KB, signed)
-- **Download:** <https://github.com/Yusfkarim/yousf666/raw/main/arcode_android/release/arcode-mobile-1.0.5.apk>
+- **Download:** <https://yusfkarim.github.io/yousf666/arcode-mobile-1.0.5.apk>
+- **Landing page:** <https://yusfkarim.github.io/yousf666/>
+- **Mirrors:** [GitHub raw](https://github.com/Yusfkarim/yousf666/raw/main/docs/arcode-mobile-1.0.5.apk) · [jsDelivr](https://cdn.jsdelivr.net/gh/Yusfkarim/yousf666@main/docs/arcode-mobile-1.0.5.apk)
 - **Release notes:** <https://github.com/Yusfkarim/yousf666/releases/tag/arcode-v1.0.5>
 
 ## What it does
@@ -60,6 +62,9 @@ arcode_android/
 ├── tools/bootstrap.sh             fetches a JDK 17 + Android 34 toolchain
 ├── tools/release.sh               build + upload the APK to a GitHub release
 └── test/                          node tests (logic + jsdom UI smoke tests)
+
+The built APK also lives in `docs/` at the repository root: GitHub Pages serves
+that folder, which is what the public download link points at.
 ```
 
 `core.js` is deliberately DOM-free so the provider contract, the SSE parser and
@@ -107,7 +112,10 @@ npm test
 
 ## Install
 
-1. Open the download link on the phone (or transfer the APK over USB).
+1. Open <https://yusfkarim.github.io/yousf666/> (or the download link) on the phone.
+   The APK is hosted from `docs/`, which GitHub Pages serves; `raw.githubusercontent.com`
+   and jsDelivr links are listed there as fallbacks because some networks block one
+   host but not the others.
 2. Allow "install unknown apps" for the browser or file manager that opens it.
 3. Open `arcode-mobile-1.0.5.apk` and install. Android 7.0 or newer.
 
