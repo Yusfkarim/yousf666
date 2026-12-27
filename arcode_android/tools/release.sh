@@ -65,7 +65,8 @@ Arcode for Android $version_name — the gate-free Arcode workspace as a single 
 **Download:** [$vercel_url]($vercel_url)
 
 Mirrors if that host is blocked: [GitHub raw]($raw_url) ·
-[jsDelivr]($jsdelivr_url) · [Statically]($statically_url)
+[jsDelivr]($jsdelivr_url) · [Statically]($statically_url) ·
+[GitHub Pages]($page_url)
 
 Install: open the link on the phone, download \`$name\`, allow installing unknown
 apps for your browser or file manager, then open the file.
