@@ -7,7 +7,8 @@ gate-free AI coding workspace — packaged as a single installable APK.
 - **Version:** `1.0.4` (versionCode `5`)
 - **Requires:** Android 7.0 (API 24) or newer
 - **APK:** `build/arcode-mobile-1.0.4.apk` (~194 KB, signed)
-- **Download:** <https://github.com/Yusfkarim/yousf666/releases/latest>
+- **Download:** <https://github.com/Yusfkarim/yousf666/raw/main/arcode_android/release/arcode-mobile-1.0.4.apk>
+- **Release notes:** <https://github.com/Yusfkarim/yousf666/releases/tag/arcode-v1.0.4>
 
 ## What it does
 
@@ -103,6 +104,16 @@ npm test
   drives it: onboarding, first chat with a streamed reply, model sheet, theme and
   language switching, engine connection test, persistence across a reload, back
   navigation.
+
+## Install
+
+1. Open the download link on the phone (or transfer the APK over USB).
+2. Allow "install unknown apps" for the browser or file manager that opens it.
+3. Open `arcode-mobile-1.0.4.apk` and install. Android 7.0 or newer.
+
+The APK is signed with `keystore/arcode.jks`; every future release is signed with
+the same key, so updates install over the previous version. If you rebuild with a
+different key, uninstall the old app first.
 
 ## Limitations (honest ones)
 
