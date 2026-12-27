@@ -91,8 +91,7 @@ fi
 
 echo
 echo "downloaded from : $vercel_url"
-echo "mirrors         : $page_url"
-echo "                  $raw_url"
+echo "mirrors         : $raw_url"
 echo "                  $jsdelivr_url"
 echo "                  $statically_url"
 echo "sha256          : $sha256"
