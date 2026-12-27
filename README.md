@@ -70,3 +70,16 @@ Every commit triggers a local release hook that rebuilds the APK and publishes a
 - Client roles are assigned in trusted SQL only; RLS is the real authorization boundary.
 - RLS and least-privilege grants are applied to every table.
 - Never commit credentials. The local JWT secret and API token live outside this repository with `0600` permissions.
+
+## Arcode for Android (`arcode_mobile/`)
+
+`arcode_mobile/` is a Flutter Android client for the gate-free
+[Arcode](https://github.com/e2sy/arcode-opensource) workspace. It streams model
+replies straight from your own API key (OpenAI-compatible, Anthropic, Gemini) or
+connects to an Arcode / OpenCode engine (`opencode serve`) on your computer, with
+Arcode's palette, six themes and a Sorani Kurdish RTL interface. Sessions and
+keys stay on the device.
+
+`.github/workflows/arcode-android.yml` builds the APK on every push that touches
+that folder and publishes it as `arcode-mobile-<version>.apk` on the
+`arcode-v<version>` release. See `arcode_mobile/README.md` for details.
